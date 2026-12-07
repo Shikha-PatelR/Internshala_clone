@@ -1,18 +1,33 @@
-# Dependencies and generated output
-**/node_modules/
-**/.next/
-**/out/
-**/build/
-**/coverage/
-**/.vercel/
-*.tsbuildinfo
-next-env.d.ts
 
-# Local environment and credentials
-.env*
+# Dependencies
+node_modules/
+backend/node_modules/
+internarea/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
 !.env.example
+backend/.env
+internarea/.env
 
-# Local files
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
 *.log
-*.pem
+npm-debug.log*
+
+# OS and editor
 .DS_Store
+Thumbs.db
+.vscode/
