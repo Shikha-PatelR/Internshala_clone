@@ -17,7 +17,7 @@ const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   (process.env.NODE_ENV === "development"
     ? "http://localhost:5000/api"
-    : "https://internshala-clone-y2p2.onrender.com/api");
+    : "https://internshala-backend-bsbx.onrender.com/api");
 
 const fallbackInternshipData = [
   {

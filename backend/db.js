@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-require("dotenv").config({ override: true });
+require("dotenv").config();
 
 module.exports.connect = async () => {
   const url = process.env.DATABASE_URL;
