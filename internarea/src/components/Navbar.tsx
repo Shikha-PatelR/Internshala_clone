@@ -22,10 +22,43 @@ const Navbar=()=>{
     try {
       setisloggingin(true);
       await signInWithPopup(auth, provider);
-    } catch (error: any) {
-      if (error?.code !== "auth/popup-closed-by-user") {
-        toast.error("Google sign-in failed. Please try again.");
+    } catch (error: unknown) {
+      const errorCode =
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        typeof error.code === "string"
+          ? error.code
+          : undefined;
+
+      if (
+        errorCode === "auth/popup-closed-by-user" ||
+        errorCode === "auth/cancelled-popup-request"
+      ) {
+        return;
       }
+
+      console.error("Google sign-in failed:", {
+        code: errorCode,
+        message: error instanceof Error ? error.message : "Unknown error",
+      });
+
+      const errorMessages: Record<string, string> = {
+        "auth/unauthorized-domain":
+          "This site is not authorized for Google sign-in. Add its domain in Firebase Authentication settings.",
+        "auth/operation-not-allowed":
+          "Google sign-in is disabled for this Firebase project.",
+        "auth/invalid-api-key":
+          "Firebase configuration is missing or invalid for this deployment.",
+        "auth/popup-blocked":
+          "Your browser blocked the sign-in popup. Allow popups and try again.",
+        "auth/network-request-failed":
+          "A network error interrupted Google sign-in. Check your connection and try again.",
+      };
+      toast.error(
+        (errorCode && errorMessages[errorCode]) ||
+          `Google sign-in failed${errorCode ? ` (${errorCode})` : ""}. Please try again.`
+      );
     } finally {
       setisloggingin(false);
     }
