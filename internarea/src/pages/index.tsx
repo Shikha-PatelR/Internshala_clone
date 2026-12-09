@@ -18,7 +18,7 @@ const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   (process.env.NODE_ENV === "development"
     ? "http://localhost:5000/api"
-    : "https://internshala-clone-y2p2.onrender.com/api");
+    : "https://internshala-backend-bsbx.onrender.com/api");
 
 const newestFirst = (items: any[]) =>
   [...items].sort((first, second) => {
@@ -129,35 +129,9 @@ function SvgSlider() {
     { number: "21Mn+", label: "active students" },
     { number: "600K+", label: "learners" },
   ];
-  const [internships, setinternship] = useState<any[]>([
-    {
-      _id: "1",
-      title: "Frontend Developer Intern",
-      company: "TechCorp",
-      location: "New York",
-      stipend: "$500/month",
-      duration: "3 Months",
-      category: "Engineering",
-    },
-    {
-      _id: "2",
-      title: "Data Science Intern",
-      company: "DataTech",
-      location: "San Francisco",
-      stipend: "$800/month",
-      duration: "6 Months",
-      category: "Data Science",
-    },
-    {
-      _id: "3",
-      title: "Marketing Intern",
-      company: "MarketPro",
-      location: "Los Angeles",
-      stipend: "$400/month",
-      duration: "4 Months",
-      category: "Media",
-    },
-  ]);
+  const [internships, setinternship] = useState<any[]>([]);
+  const [isInternshipsLoading, setIsInternshipsLoading] = useState(true);
+  const [internshipsLoadError, setInternshipsLoadError] = useState(false);
   const [jobs, setjob] = useState<any>([]);
   const [isJobsLoading, setIsJobsLoading] = useState(true);
   const [jobsLoadError, setJobsLoadError] = useState(false);
@@ -171,6 +145,9 @@ function SvgSlider() {
         setinternship(newestFirst(internshipData));
       } catch (error) {
         console.error("Failed to load home page internships:", error);
+        setInternshipsLoadError(true);
+      } finally {
+        setIsInternshipsLoading(false);
       }
     };
 
@@ -198,6 +175,8 @@ function SvgSlider() {
   const filteredJobs = jobs.filter(
     (item: any) => !selectedCategory || item.category === selectedCategory
   );
+  const latestInternships = filteredInternships.slice(0, 3);
+  const latestJobs = filteredJobs.slice(0, 3);
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* hero section */}
@@ -325,6 +304,65 @@ function SvgSlider() {
         </div>
       </div>
       <div className="mb-12">
+        {isInternshipsLoading ? (
+          <p className="text-gray-600">Loading latest internships...</p>
+        ) : internshipsLoadError ? (
+          <p role="alert" className="text-red-600">
+            Unable to load the latest internships.
+          </p>
+        ) : latestInternships.length === 0 ? (
+          <p className="text-gray-600">No internships currently posted.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {latestInternships.map((internship: any) => (
+              <div
+                key={internship._id}
+                className="bg-white rounded-lg shadow-md p-6 transition-transform hover:transform hover:scale-105"
+              >
+                <div className="flex items-center gap-2 text-blue-600 mb-4">
+                  <ArrowUpRight size={20} />
+                  <span className="font-medium">Actively Hiring</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2 text-gray-800">
+                  {internship.title}
+                </h3>
+                <p className="text-gray-500 mb-4">{internship.company}</p>
+                <div className="space-y-3 text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <MapPin size={18} />
+                    <span>{internship.location}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Banknote size={18} />
+                    <span>{internship.stipend}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar size={18} />
+                    <span>
+                      {internship.startDate ||
+                        internship.StartDate ||
+                        "Start date not specified"}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between mt-6">
+                  <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
+                    Internship
+                  </span>
+                  <Link
+                    href={`/detailinternship/${internship._id}`}
+                    className="text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                  >
+                    View details
+                    <ChevronRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="mb-12">
         <h2 className="text-2xl font-bold text-gray-900 mb-6">Latest Jobs</h2>
         {isJobsLoading ? (
           <p className="text-gray-600">Loading latest jobs...</p>
@@ -332,11 +370,11 @@ function SvgSlider() {
           <p role="alert" className="text-red-600">
             Unable to load the latest jobs.
           </p>
-        ) : filteredJobs.length === 0 ? (
+        ) : latestJobs.length === 0 ? (
           <p className="text-gray-600">No jobs currently posted.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {filteredJobs.map((job: any) => (
+            {latestJobs.map((job: any) => (
               <div
                 key={job._id}
                 className="bg-white rounded-lg shadow-md p-6 transition-transform hover:transform hover:scale-105"
@@ -379,50 +417,6 @@ function SvgSlider() {
             ))}
           </div>
         )}
-      </div>
-      {/* INternship grid   */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {filteredInternships.map((internship: any) => (
-          <div
-            key={internship._id}
-            className="bg-white rounded-lg shadow-md p-6 transition-transform hover:transform hover:scale-105"
-          >
-            <div className="flex items-center gap-2 text-blue-600 mb-4">
-              <ArrowUpRight size={20} />
-              <span className="font-medium">Actively Hiring</span>
-            </div>
-            <h3 className="text-lg font-semibold mb-2 text-gray-800">
-              {internship.title}
-            </h3>
-            <p className="text-gray-500 mb-4">{internship.company}</p>
-            <div className="space-y-3 text-gray-600">
-              <div className="flex items-center gap-2">
-                <MapPin size={18} />
-                <span>{internship.location}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Banknote size={18} />
-                <span>{internship.stipend}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar size={18} />
-                <span>{internship.duration}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between mt-6">
-              <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
-                Internship
-              </span>
-              <Link
-                href={`/detailinternship/${internship._id}`}
-                className="text-blue-600 hover:text-blue-700 flex items-center gap-1"
-              >
-                View details
-                <ChevronRight size={16} />
-              </Link>
-            </div>
-          </div>
-        ))}
       </div>
       {/* Stat Section  */}
       <div className="bg-white rounded-xl shadow-lg p-8 mb-16">
