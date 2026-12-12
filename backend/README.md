@@ -1,1 +1,43 @@
 ﻿# Internshala_clone
+
+## Language preferences and French verification
+
+The backend stores the signed-in user's selected language and preference-change
+history in MongoDB. Language preference routes are protected by Firebase ID
+token verification. Changing to French requires a verified Firebase account
+email and a one-time email code; the code expires after five minutes, permits
+five verification attempts, and can be requested once per account every five
+minutes. Requests are also rate-limited by IP. Other supported language codes
+are `en`, `es`, `hi`, `pt`, `zh`, and `fr`.
+
+Run the backend on Node.js 22 or later.
+
+Configure these backend environment variables in addition to `DATABASE_URL`:
+- Firebase Admin credentials, using `FIREBASE_SERVICE_ACCOUNT` with service-
+  account JSON, `GOOGLE_APPLICATION_CREDENTIALS` with a service-account file
+  path, or Application Default Credentials provided by the local environment
+  or deployment platform.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM`:
+  credentials and sender address for an SMTP provider.
+- `SMTP_SECURE=true` when the SMTP provider requires implicit TLS (commonly
+  port 465); otherwise use `false` (commonly port 587).
+- For Gmail, use `SMTP_HOST=smtp.gmail.com`, your full Gmail address as
+  `SMTP_USER`, and a Google App Password as `SMTP_PASSWORD` (not your regular
+  account password). App Passwords require 2-Step Verification. Use port 587
+  with `SMTP_SECURE=false`, or port 465 with `SMTP_SECURE=true`; set
+  `EMAIL_FROM` to the authenticated Gmail address. If Gmail returns SMTP
+  `535-5.7.8 BadCredentials`, verify these settings and generate a new App
+  Password if needed.
+- `OTP_SECRET`: a private random secret of at least 32 characters used to
+  protect stored OTP digests. Generate one with
+  `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
+- `TRUST_PROXY=true` only when the backend is deployed behind a trusted
+  reverse proxy, so audited client IPs use the forwarded address.
+
+Never commit service-account credentials, SMTP credentials, or `OTP_SECRET`.
+If email delivery or Firebase Admin configuration is missing, the French
+language change fails explicitly and the current language remains unchanged.
+Preference history contains the chosen language, timestamp, IP address,
+detected browser, and device category; it is available only to the
+authenticated account owner. User-authored listing and free-text content is
+kept as submitted and falls back unchanged when no UI translation exists.

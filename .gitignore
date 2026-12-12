@@ -10,6 +10,8 @@ internarea/node_modules/
 !.env.example
 backend/.env
 internarea/.env
+firebaseadmin.json
+*firebase-adminsdk*.json
 
 # Build outputs
 dist/

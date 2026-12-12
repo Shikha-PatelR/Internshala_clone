@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -31,6 +32,7 @@ const newestFirst = (items: any[]) =>
   });
 
 function SvgSlider() {
+  const { t } = useLanguage();
   const categories = [
     "Big Brands",
     "Work From Home",
@@ -182,9 +184,9 @@ function SvgSlider() {
       {/* hero section */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Make your dream career a reality
+          {t("Make your dream career a reality")}
         </h1>
-        <p className="text-xl text-gray-600">Trending on InternArea 🔥</p>
+        <p className="text-xl text-gray-600">{t("Trending on InternArea 🔥")}</p>
       </div>
       {/* Swiper section */}
       <div className="mb-16">
@@ -273,7 +275,7 @@ function SvgSlider() {
                 {/* Content */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <h2 className="text-4xl font-bold text-white">
-                    {slide.title}
+                    {t(slide.title)}
                   </h2>
                 </div>
               </div>
@@ -284,10 +286,10 @@ function SvgSlider() {
       {/* Category section */}
       <div className="mb-12">
         <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Latest internships on Intern Area
+          {t("Latest internships on Intern Area")}
         </h2>
         <div className="flex flex-wrap gap-4">
-          <span className="text-gray-700 font-medium">POPULAR CATEGORIES:</span>
+          <span className="text-gray-700 font-medium">{t("POPULAR CATEGORIES:")}</span>
           {categories.map((category) => (
             <button
               key={category}
@@ -298,20 +300,20 @@ function SvgSlider() {
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
             >
-              {category}
+              {t(category)}
             </button>
           ))}
         </div>
       </div>
       <div className="mb-12">
         {isInternshipsLoading ? (
-          <p className="text-gray-600">Loading latest internships...</p>
+          <p className="text-gray-600">{t("Loading latest internships...")}</p>
         ) : internshipsLoadError ? (
           <p role="alert" className="text-red-600">
-            Unable to load the latest internships.
+            {t("Unable to load the latest internships.")}
           </p>
         ) : latestInternships.length === 0 ? (
-          <p className="text-gray-600">No internships currently posted.</p>
+          <p className="text-gray-600">{t("No internships currently posted.")}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {latestInternships.map((internship: any) => (
@@ -321,7 +323,7 @@ function SvgSlider() {
               >
                 <div className="flex items-center gap-2 text-blue-600 mb-4">
                   <ArrowUpRight size={20} />
-                  <span className="font-medium">Actively Hiring</span>
+                  <span className="font-medium">{t("Actively Hiring")}</span>
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-gray-800">
                   {internship.title}
@@ -341,19 +343,19 @@ function SvgSlider() {
                     <span>
                       {internship.startDate ||
                         internship.StartDate ||
-                        "Start date not specified"}
+                        t("Start date not specified")}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between mt-6">
                   <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
-                    Internship
+                    {t("Internship")}
                   </span>
                   <Link
                     href={`/detailinternship/${internship._id}`}
                     className="text-blue-600 hover:text-blue-700 flex items-center gap-1"
                   >
-                    View details
+                    {t("View details")}
                     <ChevronRight size={16} />
                   </Link>
                 </div>
@@ -363,15 +365,15 @@ function SvgSlider() {
         )}
       </div>
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Latest Jobs</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t("Latest Jobs")}</h2>
         {isJobsLoading ? (
-          <p className="text-gray-600">Loading latest jobs...</p>
+          <p className="text-gray-600">{t("Loading latest jobs...")}</p>
         ) : jobsLoadError ? (
           <p role="alert" className="text-red-600">
-            Unable to load the latest jobs.
+            {t("Unable to load the latest jobs.")}
           </p>
         ) : latestJobs.length === 0 ? (
-          <p className="text-gray-600">No jobs currently posted.</p>
+          <p className="text-gray-600">{t("No jobs currently posted.")}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {latestJobs.map((job: any) => (
@@ -381,7 +383,7 @@ function SvgSlider() {
               >
                 <div className="flex items-center gap-2 text-blue-600 mb-4">
                   <ArrowUpRight size={20} />
-                  <span className="font-medium">Actively Hiring</span>
+                  <span className="font-medium">{t("Actively Hiring")}</span>
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-gray-800">
                   {job.title}
@@ -398,18 +400,18 @@ function SvgSlider() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar size={18} />
-                    <span>{job.Experience || "Experience not specified"}</span>
+                    <span>{job.Experience || t("Experience not specified")}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between mt-6">
                   <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
-                    Jobs
+                    {t("Jobs")}
                   </span>
                   <Link
                     href={`/detailjob/${job._id}`}
                     className="text-blue-600 hover:text-blue-700 flex items-center gap-1"
                   >
-                    View details
+                    {t("View details")}
                     <ChevronRight size={16} />
                   </Link>
                 </div>
@@ -426,7 +428,7 @@ function SvgSlider() {
               <div className="text-4xl font-bold text-blue-600 mb-2">
                 {stat.number}
               </div>
-              <div className="text-gray-600">{stat.label}</div>
+              <div className="text-gray-600">{t(stat.label)}</div>
             </div>
           ))}
         </div>

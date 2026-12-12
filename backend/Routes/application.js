@@ -69,7 +69,7 @@ router.put("/:id", async (req, res) => {
     const application = await Application.findByIdAndUpdate(
       req.params.id,
       { status: req.body.action },
-      { new: true, runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
 
     if (!application) {

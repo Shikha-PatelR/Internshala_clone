@@ -5,29 +5,31 @@ import {
   FaInstagram,
   FaGooglePlay,
 } from "react-icons/fa";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-gray-800 text-white py-12">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          <FooterSection
+          <FooterSection t={t}
             title="Internship by places"
             items={["New York", "Los Angeles", "Chicago", "San Francisco", "Miami", "Seattle"]}
           />
 
-          <FooterSection
+          <FooterSection t={t}
             title="Internship by stream"
             items={["About us", "Careers", "Press", "News", "Media kit", "Contact"]}
           />
 
-          <FooterSection
+          <FooterSection t={t}
             title="Job Places"
             items={["Blogs", "Newsletter", "Events", "Help center", "Tutorials", "Support"]}
             links
           />
 
-          <FooterSection
+          <FooterSection t={t}
             title="Jobs by stream"
             items={["Startups", "Enterprise", "Government", "SaaS", "Marketplaces", "Ecommerce"]}
             links
@@ -37,10 +39,10 @@ export default function Footer() {
         <hr className="my-10 border-gray-600" />
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
-          <FooterSection title="About us" items={["Startups", "Enterprise"]} links />
-          <FooterSection title="Team diary" items={["Startups", "Enterprise"]} links />
-          <FooterSection title="Terms and conditions" items={["Startups", "Enterprise"]} links />
-          <FooterSection title="Sitemap" items={["Startups"]} links />
+          <FooterSection t={t} title="About us" items={["Startups", "Enterprise"]} links />
+          <FooterSection t={t} title="Team diary" items={["Startups", "Enterprise"]} links />
+          <FooterSection t={t} title="Terms and conditions" items={["Startups", "Enterprise"]} links />
+          <FooterSection t={t} title="Sitemap" items={["Startups"]} links />
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -49,7 +51,7 @@ export default function Footer() {
             className="flex items-center gap-2 border border-white px-4 py-2 rounded-lg hover:bg-gray-700"
           >
             <FaGooglePlay />
-            Get Android App
+            {t("Get Android App")}
           </a>
 
           <div className="flex space-x-4">
@@ -67,7 +69,7 @@ export default function Footer() {
           </div>
 
           <p className="text-sm text-gray-400">
-            © Copyright 2026. All Rights Reserved.
+            {t("© Copyright 2026. All Rights Reserved.")}
           </p>
         </div>
       </div>
@@ -79,12 +81,13 @@ type FooterSectionProps = {
   title: string;
   items: string[];
   links?: boolean;
+  t: (message: string) => string;
 };
 
-function FooterSection({ title, items, links = false }: FooterSectionProps) {
+function FooterSection({ title, items, links = false, t }: FooterSectionProps) {
   return (
     <div>
-      <h3 className="text-sm font-bold text-gray-300">{title}</h3>
+      <h3 className="text-sm font-bold text-gray-300">{t(title)}</h3>
 
       <div className="flex flex-col items-start mt-4 space-y-3">
         {items.map((item) =>
@@ -94,14 +97,14 @@ function FooterSection({ title, items, links = false }: FooterSectionProps) {
               href="/"
               className="text-gray-400 hover:text-blue-400 hover:underline"
             >
-              {item}
+              {t(item)}
             </a>
           ) : (
             <p
               key={item}
               className="text-gray-400 hover:text-blue-400 hover:underline cursor-pointer"
             >
-              {item}
+              {t(item)}
             </p>
           )
         )}

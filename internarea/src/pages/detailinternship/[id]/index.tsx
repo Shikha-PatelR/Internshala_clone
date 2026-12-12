@@ -12,6 +12,7 @@ import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { selectuser } from "@/Feature/Userslice";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -128,6 +129,7 @@ const fallbackInternships: Record<string, any> = {
 // ];
 
 const index = () => {
+  const { t } = useLanguage();
   const user = useSelector(selectuser);
   const router = useRouter();
   const { id } = router.query;
@@ -165,17 +167,17 @@ const index = () => {
   if (!internshipData) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-600">Internship not found.</p>
+        <p className="text-gray-600">{t("Internship not found.")}</p>
       </div>
     );
   }
   const handlesubmitapplication=async()=>{
     if(!coverLetter.trim()){
-      alert("Please write a cover letter")
+      alert(t("Please write a cover letter"))
       return
     }
     if(!availability){
-      alert("Please select your availability")
+      alert(t("Please select your availability"))
       return
     }
     try {
@@ -188,11 +190,11 @@ const index = () => {
         availability
       }
       await axios.post(`${API_BASE_URL}/application`,applicationdata)
-      alert("Application submitted successfully")
+      alert(t("Application submitted successfully"))
       router.push('/internship')
     } catch (error) {
       console.error(error)
-      alert("Failed to submit application")
+      alert(t("Failed to submit application"))
     }
   }
   return (
@@ -202,7 +204,7 @@ const index = () => {
         <div className="p-6 border-b">
           <div className="flex items-center space-x-2 text-blue-600 mb-4">
             <ArrowUpRight className="h-5 w-5" />
-            <span className="font-medium">Actively Hiring</span>
+            <span className="font-medium">{t("Actively Hiring")}</span>
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             {internshipData.title}
@@ -225,21 +227,21 @@ const index = () => {
           <div className="mt-4 flex items-center space-x-2">
             <Clock className="h-4 w-4 text-green-500" />
             <span className="text-green-500 text-sm">
-              Posted on {internshipData.createdAt}
+              {t("Posted on")} {internshipData.createdAt}
             </span>
           </div>
         </div>
         {/* Company Section */}
         <div className="p-6 border-b">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
-            About {internshipData.company}
+            {t("About")} {internshipData.company}
           </h2>
           <div className="flex items-center space-x-2 mb-4">
             <a
               href="#"
               className="text-blue-600 hover:text-blue-700 flex items-center space-x-1"
             >
-              <span>Visit company website</span>
+              <span>{t("Visit company website")}</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>
@@ -248,25 +250,25 @@ const index = () => {
         {/* Internship Details Section */}
         <div className="p-6 border-b">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
-            About the Internship
+            {t("About the Internship")}
           </h2>
           <p className="text-gray-600 mb-6">{internshipData.aboutInternship}</p>
 
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            Who can apply
+            {t("Who can apply")}
           </h3>
           <p className="text-gray-600 mb-6">{internshipData.whoCanApply}</p>
 
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">Perks</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">{t("Perks")}</h3>
           <p className="text-gray-600 mb-6">{internshipData.perks}</p>
 
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            Additional Information
+            {t("Additional Information")}
           </h3>
           <p className="text-gray-600 mb-6">{internshipData.additionalInfo}</p>
 
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            Number of Openings
+            {t("Number of Openings")}
           </h3>
           <p className="text-gray-600">{internshipData.numberOfOpening}</p>
         </div>
@@ -276,7 +278,7 @@ const index = () => {
             onClick={() => setIsModalOpen(true)}
             className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-150"
           >
-            Apply Now
+            {t("Apply Now")}
           </button>
         </div>
       </div>
@@ -288,7 +290,7 @@ const index = () => {
             <div className="p-6 border-b">
               <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold text-gray-900">
-                  Apply to {internshipData.company}
+                  {t("Apply")} {internshipData.company}
                 </h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
@@ -302,29 +304,29 @@ const index = () => {
               {/* Resume Section */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Your Resume
+                  {t("Your Resume")}
                 </h3>
                 <p className="text-gray-600">
-                  Your current resume will be submitted with the application
+                  {t("Your current resume will be submitted with the application")}
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Cover Letter
+                  {t("Cover Letter")}
                 </h3>
                 <p className="text-gray-600 mb-2">
-                  Why should you be selected for this internship?
+                  {t("Why should you be selected for this internship?")}
                 </p>
                 <textarea
                   value={coverLetter}
                   onChange={(e) => setCoverLetter(e.target.value)}
                   className="w-full h-32 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black"
-                  placeholder="Write your cover letter here..."
+                  placeholder={t("Write your cover letter here...")}
                 ></textarea>
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Your Availability
+                  {t("Your Availability")}
                 </h3>
                 <div className="space-y-3">
                   {[
@@ -343,7 +345,7 @@ const index = () => {
                         onChange={(e) => setAvailability(e.target.value)}
                         className="h-4 w-4 text-blue-600"
                       />
-                      <span className="text-gray-700">{option}</span>
+                      <span className="text-gray-700">{t(option)}</span>
                     </label>
                   ))}
                 </div>
@@ -353,7 +355,7 @@ const index = () => {
                   className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
                   onClick={handlesubmitapplication}
                 >
-                  Submit Application
+                  {t("Submit Application")}
                 </button>
               </div>
             </div>

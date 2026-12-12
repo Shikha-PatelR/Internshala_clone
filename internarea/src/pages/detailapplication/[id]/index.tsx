@@ -2,6 +2,7 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -20,13 +21,14 @@ interface ApplicationDetails {
   status?: string;
 }
 
-const formatDate = (value?: string) => {
+const formatDate = (value: string | undefined, locale: string) => {
   if (!value) return "—";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toISOString().slice(0, 10);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString(locale);
 };
 
 const DetailApplication = () => {
+  const { t, language } = useLanguage();
   const router = useRouter();
   const { id } = router.query;
   const [application, setApplication] = useState<ApplicationDetails | null>(null);
@@ -38,7 +40,7 @@ const DetailApplication = () => {
 
     const fetchApplication = async () => {
       if (typeof id !== "string") {
-        setLoadError("Invalid application ID");
+        setLoadError(t("Invalid application ID"));
         setIsLoading(false);
         return;
       }
@@ -54,10 +56,10 @@ const DetailApplication = () => {
           : undefined;
         setLoadError(
           status === 404
-            ? "Application not found."
+            ? t("Application not found.")
             : status
-              ? `Unable to load application (HTTP ${status}).`
-              : "Unable to reach the application server.",
+              ? `${t("Unable to load application (HTTP ")}${status}).`
+              : t("Unable to reach the application server."),
         );
       } finally {
         setIsLoading(false);
@@ -74,11 +76,11 @@ const DetailApplication = () => {
           href="/applications"
           className="text-sm font-medium text-blue-600 hover:text-blue-700"
         >
-          Back to applications
+          {t("Back to applications")}
         </Link>
 
         {isLoading ? (
-          <p className="mt-6 text-gray-600">Loading application...</p>
+          <p className="mt-6 text-gray-600">{t("Loading application...")}</p>
         ) : loadError ? (
           <p role="alert" className="mt-6 text-red-600">
             {loadError}
@@ -86,41 +88,41 @@ const DetailApplication = () => {
         ) : application ? (
           <>
             <h1 className="mt-6 text-2xl font-bold text-gray-900">
-              Application details
+              {t("Application details")}
             </h1>
             <dl className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-sm text-gray-500">Company</dt>
+                <dt className="text-sm text-gray-500">{t("Company")}</dt>
                 <dd className="font-medium text-gray-900">
-                  {application.company || "Unknown company"}
+                  {application.company || t("Unknown company")}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500">Category</dt>
+                <dt className="text-sm text-gray-500">{t("Category")}</dt>
                 <dd className="font-medium text-gray-900">
-                  {application.category || "Uncategorized"}
+                  {application.category || t("Uncategorized")}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500">Applicant</dt>
+                <dt className="text-sm text-gray-500">{t("Applicant")}</dt>
                 <dd className="font-medium text-gray-900">
-                  {application.user?.name || "Unknown applicant"}
+                  {application.user?.name || t("Unknown applicant")}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500">Email</dt>
+                <dt className="text-sm text-gray-500">{t("Email")}</dt>
                 <dd className="font-medium text-gray-900">
                   {application.user?.email || "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500">Applied date</dt>
+                <dt className="text-sm text-gray-500">{t("Applied date")}</dt>
                 <dd className="font-medium text-gray-900">
-                  {formatDate(application.createdAt ?? application.createAt)}
+                  {formatDate(application.createdAt ?? application.createAt, language)}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500">Status</dt>
+                <dt className="text-sm text-gray-500">{t("Status")}</dt>
                 <dd className="font-medium capitalize text-gray-900">
                   {application.status || "pending"}
                 </dd>
@@ -129,10 +131,10 @@ const DetailApplication = () => {
 
             <section className="mt-8 border-t border-gray-200 pt-6">
               <h2 className="text-lg font-semibold text-gray-900">
-                Cover letter
+                {t("Cover letter")}
               </h2>
               <p className="mt-2 whitespace-pre-wrap text-gray-700">
-                {application.coverLetter || "No cover letter was provided."}
+                {application.coverLetter || t("No cover letter was provided.")}
               </p>
             </section>
           </>

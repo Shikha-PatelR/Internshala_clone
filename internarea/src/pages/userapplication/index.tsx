@@ -9,6 +9,7 @@ import {
 import axios from "axios";
 import { selectuser } from "@/Feature/Userslice";
 import { useSelector } from "react-redux";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -64,15 +65,16 @@ const getStatusColor = (status: string) => {
   }
 };
 
-const formatAppliedDate = (application: Application) => {
+const formatAppliedDate = (application: Application, locale: string) => {
   const dateValue = application.createdAt ?? application.createAt;
   if (!dateValue) return "—";
 
   const date = new Date(dateValue);
-  return Number.isNaN(date.getTime()) ? "—" : date.toISOString().slice(0, 10);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString(locale);
 };
 
 const index = () => {
+  const { t, language } = useLanguage();
   const [searchTerm, setsearchTerm] = useState("");
   const [filter, setFilter] = useState("all");
   const user = useSelector(selectuser);
@@ -100,7 +102,7 @@ const index = () => {
         setdata(applications);
       } catch (error) {
         console.warn("Failed to load applications", error);
-        setLoadError("Unable to load live applications. Showing sample data.");
+        setLoadError(t("Unable to load live applications. Showing sample data."));
       }
     };
     fetchdata();
@@ -128,9 +130,9 @@ const index = () => {
         <div className="bg-white rounded-lg shadow-sm">
           {/* Header */}
           <div className="border-b border-gray-200 px-6 py-4">
-            <h1 className="text-2xl font-bold text-gray-900">My Applications</h1>
+            <h1 className="text-2xl font-bold text-gray-900">{t("My Applications")}</h1>
             <p className="mt-1 text-sm text-gray-500">
-              Track and manage your job and internship applications
+              {t("Track and manage your job and internship applications")}
             </p>
           </div>
           {loadError && (
@@ -148,7 +150,7 @@ const index = () => {
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setsearchTerm(e.target.value)}
-                    placeholder="Search by company, category, or applicant..."
+                    placeholder={t("Search by company, category, or applicant...")}
                     className="text-black w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <Mail className="absolute top-3 left-3 text-gray-400" />
@@ -163,7 +165,7 @@ const index = () => {
                       : "bg-gray-100 text-gray-800"
                   }`}
                 >
-                  All
+                  {t("All")}
                 </button>
                 <button
                   onClick={() => setFilter("pending")}
@@ -173,7 +175,7 @@ const index = () => {
                       : "bg-gray-100 text-gray-800"
                   }`}
                 >
-                  Pending
+                  {t("Pending")}
                 </button>
                 <button
                   onClick={() => setFilter("approved")}
@@ -183,7 +185,7 @@ const index = () => {
                       : "bg-gray-100 text-gray-800"
                   }`}
                 >
-                  Approved
+                  {t("Approved")}
                 </button>
                 <button
                   onClick={() => setFilter("rejected")}
@@ -193,7 +195,7 @@ const index = () => {
                       : "bg-gray-100 text-gray-800"
                   }`}
                 >
-                  Rejected
+                  {t("Rejected")}
                 </button>
               </div>
             </div>
@@ -207,25 +209,25 @@ const index = () => {
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
-                    Company & Category
+                    {t("Company & Category")}
                   </th>
                   <th
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
-                    Applicant
+                    {t("Applicant")}
                   </th>
                   <th
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
-                    Applied Date
+                    {t("Applied Date")}
                   </th>
                   <th
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
-                    Status
+                    {t("Status")}
                   </th>
                 </tr>
               </thead>
@@ -233,7 +235,7 @@ const index = () => {
                 {filteredapplications.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
-                      No applications found.
+                      {t("No applications found.")}
                     </td>
                   </tr>
                 ) : filteredapplications.map((application) => (
@@ -245,11 +247,11 @@ const index = () => {
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">
-                            {application.company || "Unknown company"}
+                            {application.company || t("Unknown company")}
                           </div>
                           <div className="flex items-center text-sm text-gray-500">
                             <Tag className="h-4 w-4 mr-1" />
-                            {application.category || "Uncategorized"}
+                            {application.category || t("Uncategorized")}
                           </div>
                         </div>
                       </div>
@@ -261,7 +263,7 @@ const index = () => {
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">
-                            {application.user?.name || "You"}
+                            {application.user?.name || t("You")}
                           </div>
                           <div className="text-sm text-gray-500">
                             {application.user?.email || ""}
@@ -272,7 +274,7 @@ const index = () => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center text-sm text-gray-500">
                         <Calendar className="h-4 w-4 mr-1" />
-                        {formatAppliedDate(application)}
+                        {formatAppliedDate(application, language)}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -281,7 +283,7 @@ const index = () => {
                           application.status || "pending"
                         )}`}
                       >
-                        {application.status || "pending"}
+                        {t(application.status || "pending")}
                       </span>
                     </td>
                   

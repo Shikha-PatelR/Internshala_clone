@@ -4,6 +4,7 @@ import { ExternalLink, Mail, User } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -18,6 +19,13 @@ interface Application {
 
 const index = () => {
   const user = useSelector(selectuser);
+  const {
+    t,
+    languageNames,
+    language,
+    languageHistory,
+    languageHistoryError,
+  } = useLanguage();
   const [applications, setApplications] = useState<Application[]>([]);
   const [isLoadingApplications, setIsLoadingApplications] = useState(true);
   const [applicationLoadError, setApplicationLoadError] = useState(false);
@@ -71,18 +79,18 @@ const index = () => {
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
-            Account
+            {t("Account")}
           </p>
-          <h1 className="mt-1 text-3xl font-bold text-gray-900">My Profile</h1>
+          <h1 className="mt-1 text-3xl font-bold text-gray-900">{t("My Profile")}</h1>
           <p className="mt-2 text-gray-600">
-            Review your account details and application activity.
+            {t("Review your account details and application activity.")}
           </p>
         </div>
 
         <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
           <div className="relative h-36 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500">
             <div className="absolute right-6 top-5 rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-white">
-              Profile overview
+              {t("Profile overview")}
             </div>
           </div>
 
@@ -116,21 +124,21 @@ const index = () => {
                 href="/userapplication"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-medium text-white transition-colors hover:bg-blue-700"
               >
-                View Applications
+                {t("View Applications")}
                 <ExternalLink className="h-4 w-4" />
               </Link>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                <p className="text-sm font-medium text-gray-500">Full name</p>
+                <p className="text-sm font-medium text-gray-500">{t("Full name")}</p>
                 <p className="mt-2 font-semibold text-gray-900">
                   {user?.name || "Not available"}
                 </p>
               </div>
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
                 <p className="text-sm font-medium text-gray-500">
-                  Email address
+                  {t("Email address")}
                 </p>
                 <p className="mt-2 break-all font-semibold text-gray-900">
                   {user?.email || "Not available"}
@@ -140,12 +148,12 @@ const index = () => {
 
             <div className="mt-8">
               <h3 className="text-lg font-semibold text-gray-900">
-                Application activity
+                {t("Application activity")}
               </h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-blue-100 bg-blue-50 p-5">
                   <p className="text-sm font-medium text-blue-700">
-                    Active applications
+                    {t("Active applications")}
                   </p>
                   <p className="mt-2 text-3xl font-bold text-blue-900">
                     {isLoadingApplications ? "..." : activeApplications}
@@ -153,7 +161,7 @@ const index = () => {
                 </div>
                 <div className="rounded-xl border border-green-100 bg-green-50 p-5">
                   <p className="text-sm font-medium text-green-700">
-                    Accepted applications
+                    {t("Accepted applications")}
                   </p>
                   <p className="mt-2 text-3xl font-bold text-green-900">
                     {isLoadingApplications ? "..." : acceptedApplications}
@@ -162,8 +170,27 @@ const index = () => {
               </div>
               {applicationLoadError && (
                 <p role="alert" className="mt-3 text-sm text-red-600">
-                  Unable to load application activity.
+                  {t("Unable to load application activity.")}
                 </p>
+              )}
+            </div>
+            <div className="mt-8">
+              <h3 className="text-lg font-semibold text-gray-900">{t("Language preference history")}</h3>
+              {languageHistoryError ? (
+                <p role="alert" className="mt-3 text-sm text-red-600">{t("Unable to load language history.")}</p>
+              ) : languageHistory.length === 0 ? (
+                <p className="mt-3 text-sm text-gray-600">{t("No language changes recorded.")}</p>
+              ) : (
+                <ul className="mt-3 divide-y divide-gray-200 rounded-lg border border-gray-200">
+                  {languageHistory.slice().reverse().map((entry, entryIndex) => (
+                    <li key={`${entry.changedAt}-${entryIndex}`} className="grid gap-1 px-4 py-3 text-sm text-gray-700 sm:grid-cols-2">
+                      <span className="font-medium">{languageNames[entry.language as keyof typeof languageNames] || entry.language}</span>
+                      <span>{new Date(entry.changedAt).toLocaleString(language)}</span>
+                      <span>{t("IP address")}: {entry.ipAddress}</span>
+                      <span>{entry.browser} · {entry.device}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           </div>

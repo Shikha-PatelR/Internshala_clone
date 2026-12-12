@@ -13,6 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -20,6 +21,7 @@ const API_BASE_URL =
     ? "http://localhost:5000/api"
     : "https://internshala-backend-bsbx.onrender.com/api");
 const index = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     title: "",
     company: "",
@@ -48,13 +50,13 @@ const index = () => {
     e.preventDefault();
     const hasemptyfields = Object.values(formData).some((val) => !val.trim());
     if (hasemptyfields) {
-      toast.error("Please fill in all detials");
+      toast.error(t("Please fill in all detials"));
       return;
     }
     try {
       setisloading(true);
       await axios.post(`${API_BASE_URL}/internship`, formData);
-      toast.success("Internship posted successfully");
+      toast.success(t("Internship posted successfully"));
       router.push("/adminpanel");
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -63,9 +65,9 @@ const index = () => {
           (error.response
             ? `Server returned HTTP ${error.response.status}`
             : "Unable to reach the internship server");
-        toast.error(message);
+        toast.error(t(message));
       } else {
-        toast.error("Error posting internship");
+        toast.error(t("Error posting internship"));
       }
     } finally {
       setisloading(false);
@@ -77,10 +79,10 @@ const index = () => {
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-gray-900">
-              Post New Internship
+              {t("Post New Internship")}
             </h1>
             <p className="mt-2 text-sm text-gray-600">
-              Create a new internship opportunity for students
+              {t("Create a new internship opportunity for students")}
             </p>
           </div>
 
@@ -92,7 +94,7 @@ const index = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <Briefcase className="h-4 w-4 mr-1" />
-                      Title*
+                      {t("Title*")}
                     </div>
                   </label>
                   <input
@@ -101,7 +103,7 @@ const index = () => {
                     value={formData.title}
                     onChange={handleChange}
                     className="text-black  mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                    placeholder="e.g. Frontend Developer Intern"
+                    placeholder={t("e.g. Frontend Developer Intern")}
                   />
                 </div>
 
@@ -109,7 +111,7 @@ const index = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <Building2 className="h-4 w-4 mr-1" />
-                      Company Name*
+                      {t("Company Name*")}
                     </div>
                   </label>
                   <input
@@ -118,7 +120,7 @@ const index = () => {
                     value={formData.company}
                     onChange={handleChange}
                     className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                    placeholder="e.g. Tech Solutions Inc"
+                    placeholder={t("e.g. Tech Solutions Inc")}
                   />
                 </div>
               </div>
@@ -128,7 +130,7 @@ const index = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <MapPin className="h-4 w-4 mr-1" />
-                      Location*
+                      {t("Location*")}
                     </div>
                   </label>
                   <input
@@ -137,7 +139,7 @@ const index = () => {
                     value={formData.location}
                     onChange={handleChange}
                     className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                    placeholder="e.g. Mumbai, India"
+                    placeholder={t("e.g. Mumbai, India")}
                   />
                 </div>
 
@@ -145,7 +147,7 @@ const index = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <Tags className="h-4 w-4 mr-1" />
-                      Category*
+                      {t("Category*")}
                     </div>
                   </label>
                   <input
@@ -154,7 +156,7 @@ const index = () => {
                     value={formData.category}
                     onChange={handleChange}
                     className=" text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                    placeholder="e.g. Software Development"
+                    placeholder={t("e.g. Software Development")}
                   />
                 </div>
               </div>
@@ -166,7 +168,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Info className="h-4 w-4 mr-1" />
-                    About Company*
+                    {t("About Company*")}
                   </div>
                 </label>
                 <textarea
@@ -175,7 +177,7 @@ const index = () => {
                   onChange={handleChange}
                   rows={4}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="Describe your company..."
+                  placeholder={t("Describe your company...")}
                 />
               </div>
 
@@ -183,7 +185,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Briefcase className="h-4 w-4 mr-1" />
-                    About Internship*
+                    {t("About Internship*")}
                   </div>
                 </label>
                 <textarea
@@ -192,7 +194,7 @@ const index = () => {
                   onChange={handleChange}
                   rows={4}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="Describe the internship role..."
+                  placeholder={t("Describe the internship role...")}
                 />
               </div>
             </div>
@@ -203,7 +205,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Users className="h-4 w-4 mr-1" />
-                    Who Can Apply*
+                    {t("Who Can Apply*")}
                   </div>
                 </label>
                 <textarea
@@ -212,7 +214,7 @@ const index = () => {
                   onChange={handleChange}
                   rows={3}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="Eligibility criteria..."
+                  placeholder={t("Eligibility criteria...")}
                 />
               </div>
 
@@ -220,7 +222,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Info className="h-4 w-4 mr-1" />
-                    Perks*
+                    {t("Perks*")}
                   </div>
                 </label>
                 <textarea
@@ -229,7 +231,7 @@ const index = () => {
                   onChange={handleChange}
                   rows={3}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="List the perks..."
+                  placeholder={t("List the perks...")}
                 />
               </div>
             </div>
@@ -240,7 +242,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Users className="h-4 w-4 mr-1" />
-                    Number of Openings*
+                    {t("Number of Openings*")}
                   </div>
                 </label>
                 <input
@@ -250,7 +252,7 @@ const index = () => {
                   onChange={handleChange}
                   min="1"
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="e.g. 5"
+                  placeholder={t("e.g. 5")}
                 />
               </div>
 
@@ -258,7 +260,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <DollarSign className="h-4 w-4 mr-1" />
-                    Stipend*
+                    {t("Stipend*")}
                   </div>
                 </label>
                 <input
@@ -267,7 +269,7 @@ const index = () => {
                   value={formData.stipend}
                   onChange={handleChange}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="e.g. ₹15,000/month"
+                  placeholder={t("e.g. ₹15,000/month")}
                 />
               </div>
 
@@ -275,7 +277,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Calendar className="h-4 w-4 mr-1" />
-                    Start Date*
+                    {t("Start Date*")}
                   </div>
                 </label>
                 <input
@@ -291,7 +293,7 @@ const index = () => {
                 <label className="block text-sm font-medium text-gray-700">
                   <div className="flex items-center mb-1">
                     <Info className="h-4 w-4 mr-1" />
-                    Additional Information*
+                    {t("Additional Information*")}
                   </div>
                 </label>
                 <textarea
@@ -300,7 +302,7 @@ const index = () => {
                   onChange={handleChange}
                   rows={3}
                   className="text-black mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                  placeholder="Any additional details..."
+                  placeholder={t("Any additional details...")}
                 />
               </div>
             </div>
@@ -314,10 +316,10 @@ const index = () => {
                  {isloading ? (
                   <div className="flex items-center">
                     <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-2"></div>
-                    Posting Internship...
+                    {t("Posting Internship...")}
                   </div>
                 ) : (
-                  "Post Internship"
+                  t("Post Internship")
                 )}
               </button>
             </div>
