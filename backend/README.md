@@ -17,8 +17,13 @@ Configure these backend environment variables in addition to `DATABASE_URL`:
   account JSON, `GOOGLE_APPLICATION_CREDENTIALS` with a service-account file
   path, or Application Default Credentials provided by the local environment
   or deployment platform.
+- For Render Free, use Resend's HTTPS API: set `RESEND_API_KEY` and `EMAIL_FROM`
+  to a sender address verified with Resend. The API uses HTTPS and avoids
+  Render Free's blocked outbound SMTP ports. `RESEND_API_KEY` takes precedence
+  over SMTP when configured.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM`:
-  credentials and sender address for an SMTP provider.
+  credentials and sender address for an SMTP provider when `RESEND_API_KEY` is
+  not configured.
 - `SMTP_SECURE=true` when the SMTP provider requires implicit TLS (commonly
   port 465); otherwise use `false` (commonly port 587).
 - For Gmail, use `SMTP_HOST=smtp.gmail.com`, your full Gmail address as
@@ -27,7 +32,8 @@ Configure these backend environment variables in addition to `DATABASE_URL`:
   with `SMTP_SECURE=false`, or port 465 with `SMTP_SECURE=true`; set
   `EMAIL_FROM` to the authenticated Gmail address. If Gmail returns SMTP
   `535-5.7.8 BadCredentials`, verify these settings and generate a new App
-  Password if needed.
+  Password if needed. Render Free blocks outbound SMTP on ports 465 and 587,
+  so use the Resend API there instead.
 - `OTP_SECRET`: a private random secret of at least 32 characters used to
   protect stored OTP digests. Generate one with
   `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.

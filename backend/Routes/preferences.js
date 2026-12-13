@@ -47,14 +47,21 @@ const auditEntry = (req, language) => {
   };
 };
 
-const getMailer = () => {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM } =
-    process.env;
+const getEmailDelivery = () => {
+  const { EMAIL_FROM, RESEND_API_KEY } = process.env;
+  if (RESEND_API_KEY) {
+    return EMAIL_FROM
+      ? { provider: "resend", from: EMAIL_FROM, apiKey: RESEND_API_KEY }
+      : null;
+  }
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD } = process.env;
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD || !EMAIL_FROM) {
     return null;
   }
 
   return {
+    provider: "smtp",
     from: EMAIL_FROM,
     transporter: nodemailer.createTransport({
       host: SMTP_HOST,
@@ -63,6 +70,28 @@ const getMailer = () => {
       auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
     }),
   };
+};
+
+const sendVerificationEmail = async (delivery, { to, subject, text }) => {
+  if (delivery.provider === "resend") {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${delivery.apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ from: delivery.from, to: [to], subject, text }),
+      signal: AbortSignal.timeout(15000),
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new Error(`Resend request failed (${response.status}): ${details}`);
+    }
+    return;
+  }
+
+  await delivery.transporter.sendMail({ from: delivery.from, to, subject, text });
 };
 
 const otpDigest = (uid, code) =>
@@ -137,8 +166,8 @@ router.post("/otp", otpRequestLimiter, async (req, res) => {
   if (!process.env.OTP_SECRET || process.env.OTP_SECRET.length < 32) {
     return res.status(503).json({ error: "Email verification is not configured" });
   }
-  const mailer = getMailer();
-  if (!mailer) {
+  const emailDelivery = getEmailDelivery();
+  if (!emailDelivery) {
     return res.status(503).json({ error: "Email delivery is not configured" });
   }
 
@@ -180,8 +209,7 @@ router.post("/otp", otpRequestLimiter, async (req, res) => {
     }
 
     try {
-      await mailer.transporter.sendMail({
-        from: mailer.from,
+      await sendVerificationEmail(emailDelivery, {
         to: user.email,
         subject: "Code de vérification de votre langue",
         text: `Votre code de vérification pour passer le site en français est : ${code}. Il expire dans 5 minutes. Si vous n'avez pas demandé ce code, ignorez cet e-mail.`,
