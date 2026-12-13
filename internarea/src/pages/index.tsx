@@ -180,16 +180,16 @@ function SvgSlider() {
   const latestInternships = filteredInternships.slice(0, 3);
   const latestJobs = filteredJobs.slice(0, 3);
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* hero section */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+      <div className="mb-8 text-center sm:mb-12">
+        <h1 className="mb-4 text-3xl font-bold text-gray-900 sm:text-4xl">
           {t("Make your dream career a reality")}
         </h1>
-        <p className="text-xl text-gray-600">{t("Trending on InternArea 🔥")}</p>
+        <p className="text-lg text-gray-600 sm:text-xl">{t("Trending on InternArea 🔥")}</p>
       </div>
       {/* Swiper section */}
-      <div className="mb-16">
+      <div className="mb-10 sm:mb-16">
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={30}
@@ -201,7 +201,7 @@ function SvgSlider() {
         >
           {slides.map((slide, index) => (
             <SwiperSlide key={index}>
-              <div className={`relative h-100 ${slide.bgColor}`}>
+              <div className={`relative h-56 sm:h-72 lg:h-100 ${slide.bgColor}`}>
                 {/* SVG Pattern Background */}
                 <div className="absolute inset-0 opacity-20">
                   <svg
@@ -274,7 +274,7 @@ function SvgSlider() {
 
                 {/* Content */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <h2 className="text-4xl font-bold text-white">
+                  <h2 className="px-4 text-center text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
                     {t(slide.title)}
                   </h2>
                 </div>
@@ -285,16 +285,16 @@ function SvgSlider() {
       </div>
       {/* Category section */}
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+        <h2 className="mb-5 text-xl font-bold text-gray-900 sm:mb-6 sm:text-2xl">
           {t("Latest internships on Intern Area")}
         </h2>
-        <div className="flex flex-wrap gap-4">
-          <span className="text-gray-700 font-medium">{t("POPULAR CATEGORIES:")}</span>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+          <span className="w-full font-medium text-gray-700 sm:w-auto">{t("POPULAR CATEGORIES:")}</span>
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full transition-colors ${
+              className={`rounded-full px-3 py-2 text-sm transition-colors sm:px-4 sm:text-base ${
                 selectedCategory === category
                   ? "bg-blue-600 text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -315,11 +315,11 @@ function SvgSlider() {
         ) : latestInternships.length === 0 ? (
           <p className="text-gray-600">{t("No internships currently posted.")}</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3 sm:mb-16">
             {latestInternships.map((internship: any) => (
               <div
                 key={internship._id}
-                className="bg-white rounded-lg shadow-md p-6 transition-transform hover:transform hover:scale-105"
+                className="rounded-lg bg-white p-4 shadow-md transition-transform sm:p-6 hover:scale-105"
               >
                 <div className="flex items-center gap-2 text-blue-600 mb-4">
                   <ArrowUpRight size={20} />
@@ -347,7 +347,7 @@ function SvgSlider() {
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between mt-6">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
                     {t("Internship")}
                   </span>
@@ -365,7 +365,7 @@ function SvgSlider() {
         )}
       </div>
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t("Latest Jobs")}</h2>
+        <h2 className="mb-5 text-xl font-bold text-gray-900 sm:mb-6 sm:text-2xl">{t("Latest Jobs")}</h2>
         {isJobsLoading ? (
           <p className="text-gray-600">{t("Loading latest jobs...")}</p>
         ) : jobsLoadError ? (
@@ -375,11 +375,11 @@ function SvgSlider() {
         ) : latestJobs.length === 0 ? (
           <p className="text-gray-600">{t("No jobs currently posted.")}</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3 sm:mb-16">
             {latestJobs.map((job: any) => (
               <div
                 key={job._id}
-                className="bg-white rounded-lg shadow-md p-6 transition-transform hover:transform hover:scale-105"
+                className="rounded-lg bg-white p-4 shadow-md transition-transform sm:p-6 hover:scale-105"
               >
                 <div className="flex items-center gap-2 text-blue-600 mb-4">
                   <ArrowUpRight size={20} />
@@ -403,7 +403,7 @@ function SvgSlider() {
                     <span>{job.Experience || t("Experience not specified")}</span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between mt-6">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
                     {t("Jobs")}
                   </span>
@@ -421,11 +421,11 @@ function SvgSlider() {
         )}
       </div>
       {/* Stat Section  */}
-      <div className="bg-white rounded-xl shadow-lg p-8 mb-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="mb-12 rounded-xl bg-white p-5 shadow-lg sm:mb-16 sm:p-8">
+        <div className="grid grid-cols-2 gap-5 sm:gap-8 md:grid-cols-4">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
-              <div className="text-4xl font-bold text-blue-600 mb-2">
+              <div className="mb-2 text-3xl font-bold text-blue-600 sm:text-4xl">
                 {stat.number}
               </div>
               <div className="text-gray-600">{t(stat.label)}</div>

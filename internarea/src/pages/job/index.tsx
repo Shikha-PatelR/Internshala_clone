@@ -112,9 +112,9 @@ const index = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row gap-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           {/* Filter  */}
-          <div className="hidden md:block w-64 bg-white rounded-lg shadow-sm p-6 h-fit">
+          <div className="hidden h-fit w-full rounded-lg bg-white p-6 shadow-sm lg:block lg:w-64 lg:shrink-0">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-2">
                 <Filter className="h-5 w-5 text-blue-600" />
@@ -218,7 +218,7 @@ const index = () => {
             </div>
           </div>
           <div className="flex-1">
-            <div className="md:hidden mb-4">
+            <div className="mb-4 lg:hidden">
               <button
                 onClick={() => setisFiltervisible(!isFiltervisible)}
                 className="w-full flex items-center justify-center space-x-2 bg-white p-3 rounded-lg shadow-sm text-black"
@@ -247,7 +247,7 @@ const index = () => {
                   </h2>
                   <p className="text-gray-600 mb-4">{job.company}</p>
 
-                  <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     <div className="flex items-center space-x-2 text-gray-600">
                       <PlayCircle className="h-5 w-5" />
                       <div>
@@ -270,7 +270,7 @@ const index = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center space-x-2">
                       <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
                       {t("Jobs")}
@@ -295,8 +295,8 @@ const index = () => {
       </div>
       {/* Mobile Filters Modal */}
       {isFiltervisible && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 md:hidden">
-          <div className="bg-white h-full w-full max-w-sm ml-auto p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/50 lg:hidden">
+          <div className="ml-auto h-full w-full max-w-sm overflow-y-auto bg-white p-4 sm:p-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-bold">{t("Filters")}</h2>
               <button

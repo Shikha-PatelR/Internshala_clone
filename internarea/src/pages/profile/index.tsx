@@ -75,13 +75,13 @@ const index = () => {
   ).length;
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-slate-50 px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
             {t("Account")}
           </p>
-          <h1 className="mt-1 text-3xl font-bold text-gray-900">{t("My Profile")}</h1>
+          <h1 className="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">{t("My Profile")}</h1>
           <p className="mt-2 text-gray-600">
             {t("Review your account details and application activity.")}
           </p>
@@ -94,7 +94,7 @@ const index = () => {
             </div>
           </div>
 
-          <div className="px-6 pb-8 sm:px-8">
+          <div className="px-4 pb-6 sm:px-8 sm:pb-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
               <div className="-mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-gray-100 shadow-md">
                 {user?.photo ? (
@@ -109,7 +109,7 @@ const index = () => {
               </div>
 
               <div className="min-w-0 flex-1 sm:pb-1">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="break-words text-xl font-bold text-gray-900 sm:text-2xl">
                   {user?.name || "Your Profile"}
                 </h2>
                 <div className="mt-2 flex items-center gap-2 text-gray-600">

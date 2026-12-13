@@ -75,11 +75,11 @@ const index = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-lg shadow-sm p-6">
+    <div className="min-h-screen bg-gray-50 py-5 sm:py-8">
+      <div className="mx-auto max-w-4xl px-3 sm:px-6 lg:px-8">
+        <div className="rounded-lg bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">{t("Post New Job")}</h1>
+            <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">{t("Post New Job")}</h1>
             <p className="mt-2 text-sm text-gray-600">
               {t("Create a new job opportunity")}
             </p>
@@ -310,7 +310,7 @@ const index = () => {
               <button
                 type="submit"
                 disabled={isloading}
-                className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {isloading ? (
                   <div className="flex items-center">

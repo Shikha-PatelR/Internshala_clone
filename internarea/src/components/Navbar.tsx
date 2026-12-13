@@ -1,8 +1,7 @@
 import React, { useEffect, useRef,useState } from 'react'
 import logo1 from "../Assests/logo1.png";
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
-import { Shrink } from 'lucide-react';
+import { ChevronDown, ChevronUp, Menu, Search, X } from 'lucide-react';
 import Footer from './Footer';
 import { setUser, selectuser } from "@/Feature/Userslice";
 import { useDispatch, useSelector } from "react-redux";
@@ -29,6 +28,7 @@ const getLanguageErrorMessage = (
 const Navbar=()=>{
   const [isprofiledropdown,setisprofiledropdown]=useState(false);
   const [isloggingin,setisloggingin]=useState(false);
+  const [isMobileMenuOpen,setIsMobileMenuOpen]=useState(false);
   const [isFrenchVerificationOpen,setIsFrenchVerificationOpen]=useState(false);
   const [verificationCode,setVerificationCode]=useState("");
   const [isVerifyingFrench,setIsVerifyingFrench]=useState(false);
@@ -186,83 +186,160 @@ const Navbar=()=>{
   },[dispatch])
 return (
   <nav className="bg-white shadow-md">
-    <div className="max-w-7x1 mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex justify-between h-16 items-center">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+    <div className="flex min-h-16 items-center justify-between gap-2">
         {/* logo */}
-        <div className="flex-Shrink-0">
-          <a href="/" className="text-sl font-bold text-blue-600">
-          <img src = {"/logo1.png"} alt="" className="h-16" />
-        
+      <div className="shrink-0">
+        <a href="/" className="text-xl font-bold text-blue-600">
+        <img src="/logo1.png" alt="InternArea" className="h-12 w-auto sm:h-14" />
           </a>
         </div>
         {/*Navigation link*/}
-        <div className="hidden md:flex tems-center space-x-8">
-          <button className="flex items-center space-x-1 text-gray-700 hover:text-shadow-blue-600">
-            <Link href={"/internship"}>
-            <span>{t("Internships")}</span>
-            </Link>
-          </button>
-           <button className="flex items-center space-x-1 text-gray-700 hover:text-shadow-blue-600">
-            <Link href={"/job"}>
-            <span>{t("Jobs")}</span>
-            </Link>
-          </button>
-          <div className="flex items-center bg-gray-100 rounded-full px-4 py-2">
-            <Search size={16} className="text-gray-900" />
-            <input type="text" placeholder={t("Search opportunities...")}
-            className="ml-2 bg-transparent focus:outline-none text-sm w-48"/>
-          </div>
+      <div className="hidden items-center gap-8 lg:flex">
+        <Link className="text-gray-700 hover:text-blue-600" href={"/internship"}>
+          {t("Internships")}
+        </Link>
+        <Link className="text-gray-700 hover:text-blue-600" href={"/job"}>
+          {t("Jobs")}
+        </Link>
+      </div>
+      <div className="hidden items-center rounded-full bg-gray-100 px-4 py-2 xl:flex">
+        <Search size={16} className="shrink-0 text-gray-900" />
+        <input
+          type="text"
+          placeholder={t("Search opportunities...")}
+          className="ml-2 w-48 bg-transparent text-sm focus:outline-none"
+        />
         </div>
       {/* Auth Buttons*/}
-      <div className="flex items-center space-x-4">
+    <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <label className="sr-only" htmlFor="language-select">{t("Select language")}</label>
         <select
           id="language-select"
           aria-label={t("Select language")}
           value={language}
           onChange={(event) => void handleLanguageChange(event.target.value)}
-          className="max-w-32 rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700"
+        className="max-w-24 rounded-md border border-gray-300 bg-white px-1.5 py-2 text-xs text-gray-700 sm:max-w-32 sm:px-2 sm:text-sm"
         >
           {languages.map((option) => (
             <option key={option} value={option}>{languageNames[option]}</option>
           ))}
         </select>
-        {user?(
+      <div className="hidden items-center gap-2 lg:flex">
+        {user ? (
           <div className="relative" ref={dropdownref}>
-          <button className="flex items-center space-x-2 px-4 py-2 border border-gray-400 rounded-lg " onClick={()=> setisprofiledropdown(!isprofiledropdown)}>
-            <img src={user.photo} alt="" className=" w-8 h-8 rounded-full border" />
-            {isprofiledropdown ? <ChevronUp size={16} color="black"/> : <ChevronDown size={16} color="black"/>}
-          </button>
-         
-          {isprofiledropdown &&(
-            <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 border">
-              <div className="px-4 py-2 border-b">
-              <p className="text-sm font-semibold text-black">{user.name}</p>
-              <p className="text-sx text-gray-700">{user.email}</p>
+            <button
+              aria-expanded={isprofiledropdown}
+              aria-label={t("View Profile")}
+              className="flex items-center gap-2 rounded-lg border border-gray-400 px-3 py-2"
+              onClick={() => setisprofiledropdown(!isprofiledropdown)}
+            >
+              <img src={user.photo} alt="" className="h-8 w-8 rounded-full border" />
+              {isprofiledropdown ? <ChevronUp size={16} color="black" /> : <ChevronDown size={16} color="black" />}
+            </button>
+
+            {isprofiledropdown && (
+              <div className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-white py-2 shadow-lg">
+                <div className="border-b px-4 py-2">
+                  <p className="truncate text-sm font-semibold text-black">{user.name}</p>
+                  <p className="truncate text-xs text-gray-700">{user.email}</p>
+                </div>
+                <Link
+                  href="/profile"
+                  onClick={() => setisprofiledropdown(false)}
+                  className="block w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  {t("View Profile")}
+                </Link>
+                <button
+                  className="w-full px-4 py-2 text-left font-medium text-black hover:bg-gray-100"
+                  onClick={handlelogout}
+                >
+                  {t("Logout")}
+                </button>
               </div>
-              <Link
-                href="/profile"
-                onClick={() => setisprofiledropdown(false)}
-                className="block w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-              >
+            )}
+          </div>
+        ) : (
+          <>
+            <button onClick={handlelogin} className="whitespace-nowrap rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-gray-100">
+              {t("Continue with google")}
+            </button>
+            <Link href="/" className="whitespace-nowrap rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-gray-100">
+              {t("Register")}
+            </Link>
+            <Link href="/adminlogin" className="whitespace-nowrap rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-gray-100">
+              {t("ADMIN")}
+            </Link>
+          </>
+        )}
+      </div>
+      <button
+        type="button"
+        className="rounded-md p-2 text-gray-700 hover:bg-gray-100 lg:hidden"
+        aria-label={isMobileMenuOpen ? t("Close navigation menu") : t("Open navigation menu")}
+        aria-expanded={isMobileMenuOpen}
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      >
+        {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+    </div>
+    </div>
+    {isMobileMenuOpen && (
+      <div className="border-t border-gray-200 py-3 lg:hidden">
+        <div className="flex flex-col gap-1">
+          <Link href="/internship" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
+            {t("Internships")}
+          </Link>
+          <Link href="/job" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
+            {t("Jobs")}
+          </Link>
+          <label className="flex items-center gap-2 rounded-md bg-gray-100 px-3 py-2">
+            <Search size={16} className="shrink-0 text-gray-600" />
+            <input
+              type="search"
+              placeholder={t("Search opportunities...")}
+              className="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none"
+            />
+          </label>
+          {user ? (
+            <>
+              <Link href="/profile" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
                 {t("View Profile")}
               </Link>
-               <button className="flex-right w-full px-4 py-2 text-black font-medium hover:bg-gray-100"
-                onClick={handlelogout}>{t("Logout")}</button>
-              </div>
-          )}
-          
-          </div>):(
+              <button
+                className="rounded-md px-3 py-2 text-left text-gray-700 hover:bg-gray-100"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  void handlelogout();
+                }}
+              >
+                {t("Logout")}
+              </button>
+            </>
+          ) : (
             <>
-            <button onClick={handlelogin} className="px-4 py-2 text-gray-700 font-medium border-black rounded-lg">            <span>{t("Continue with google")}</span></button>
-            <button className="px-4 py-2 text-gray-700 font-medium border-black rounded-lg">
-              {" "}
-              <Link href={"/"}>{t("Register")}</Link>
-            </button>
-            <a className="px-4 py-2 text-gray-700 font-medium border-black rounded-lg" href ="/adminlogin">{t("ADMIN")}</a>
-            </>)}
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  void handlelogin();
+                }}
+                disabled={isloggingin}
+                className="rounded-md px-3 py-2 text-left text-gray-700 hover:bg-gray-100 disabled:opacity-60"
+              >
+                {t("Continue with google")}
+              </button>
+              <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
+                {t("Register")}
+              </Link>
+              <Link href="/adminlogin" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
+                {t("ADMIN")}
+              </Link>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+    )}
     </div>
     {isFrenchVerificationOpen && (
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4">

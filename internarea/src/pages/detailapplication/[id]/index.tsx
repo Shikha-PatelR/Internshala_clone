@@ -70,8 +70,8 @@ const DetailApplication = () => {
   }, [id, router.isReady]);
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-8">
-      <div className="mx-auto max-w-3xl rounded-lg bg-white p-6 shadow-sm">
+    <main className="min-h-screen bg-gray-50 px-3 py-5 sm:px-4 sm:py-8">
+      <div className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-sm sm:p-6">
         <Link
           href="/applications"
           className="text-sm font-medium text-blue-600 hover:text-blue-700"
@@ -87,19 +87,19 @@ const DetailApplication = () => {
           </p>
         ) : application ? (
           <>
-            <h1 className="mt-6 text-2xl font-bold text-gray-900">
+            <h1 className="mt-6 text-xl font-bold text-gray-900 sm:text-2xl">
               {t("Application details")}
             </h1>
             <dl className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
                 <dt className="text-sm text-gray-500">{t("Company")}</dt>
-                <dd className="font-medium text-gray-900">
+                <dd className="break-words font-medium text-gray-900">
                   {application.company || t("Unknown company")}
                 </dd>
               </div>
               <div>
                 <dt className="text-sm text-gray-500">{t("Category")}</dt>
-                <dd className="font-medium text-gray-900">
+                <dd className="break-words font-medium text-gray-900">
                   {application.category || t("Uncategorized")}
                 </dd>
               </div>

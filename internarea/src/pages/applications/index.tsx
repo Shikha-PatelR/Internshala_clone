@@ -96,10 +96,10 @@ const index = () => {
   };
   return (
     <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="bg-white rounded-lg shadow-sm">
           {/* Header */}
-          <div className="border-b border-gray-200 px-6 py-4">
+          <div className="border-b border-gray-200 px-4 py-4 sm:px-6">
             <h1 className="text-2xl font-bold text-gray-900">{t("Applications")}</h1>
             <p className="mt-1 text-sm text-gray-500">
               {t("Manage and review all applications")}
@@ -107,8 +107,8 @@ const index = () => {
           </div>
 
           {/* Filters and Search */}
-          <div className="p-6 border-b border-gray-200">
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="border-b border-gray-200 p-4 sm:p-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex-1 w-full">
                 <div className="relative">
                   <input
@@ -121,10 +121,10 @@ const index = () => {
                   <Mail className="absolute top-3 left-3 text-gray-400" />
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setFilter("all")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium sm:px-4 ${
                     filter === "all"
                       ? "bg-blue-100 text-blue-800"
                       : "bg-gray-100 text-gray-800"
@@ -134,7 +134,7 @@ const index = () => {
                 </button>
                 <button
                   onClick={() => setFilter("pending")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium sm:px-4 ${
                     filter === "pending"
                       ? "bg-yellow-100 text-yellow-800"
                       : "bg-gray-100 text-gray-800"
@@ -144,7 +144,7 @@ const index = () => {
                 </button>
                 <button
                   onClick={() => setFilter("approved")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium sm:px-4 ${
                     filter === "approved"
                       ? "bg-green-100 text-green-800"
                       : "bg-gray-100 text-gray-800"
@@ -154,7 +154,7 @@ const index = () => {
                 </button>
                 <button
                   onClick={() => setFilter("rejected")}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium sm:px-4 ${
                     filter === "rejected"
                       ? "bg-red-100 text-red-800"
                       : "bg-gray-100 text-gray-800"
@@ -166,8 +166,8 @@ const index = () => {
             </div>
           </div>
           {/* Applications List */}
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
+          <div className="overflow-x-auto overscroll-x-contain">
+            <table className="min-w-[760px] divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th

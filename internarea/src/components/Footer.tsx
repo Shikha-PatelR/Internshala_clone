@@ -10,9 +10,9 @@ import { useLanguage } from "@/i18n/LanguageContext";
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-gray-800 text-white py-12">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+    <footer className="bg-gray-800 py-8 text-white sm:py-12">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-6 min-[400px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           <FooterSection t={t}
             title="Internship by places"
             items={["New York", "Los Angeles", "Chicago", "San Francisco", "Miami", "Seattle"]}
@@ -38,14 +38,14 @@ export default function Footer() {
 
         <hr className="my-10 border-gray-600" />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
+        <div className="grid grid-cols-1 gap-6 min-[400px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
           <FooterSection t={t} title="About us" items={["Startups", "Enterprise"]} links />
           <FooterSection t={t} title="Team diary" items={["Startups", "Enterprise"]} links />
           <FooterSection t={t} title="Terms and conditions" items={["Startups", "Enterprise"]} links />
           <FooterSection t={t} title="Sitemap" items={["Startups"]} links />
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 text-center sm:mt-10 sm:flex-row sm:text-left">
           <a
             href="/"
             className="flex items-center gap-2 border border-white px-4 py-2 rounded-lg hover:bg-gray-700"

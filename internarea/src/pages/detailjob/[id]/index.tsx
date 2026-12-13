@@ -179,15 +179,15 @@ const index = () => {
     }
   };
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="mx-auto max-w-4xl px-3 py-5 sm:px-4 sm:py-8">
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
         {/* Header Section */}
-        <div className="p-6 border-b">
+        <div className="border-b p-4 sm:p-6">
           <div className="flex items-center space-x-2 text-blue-600 mb-4">
             <ArrowUpRight className="h-5 w-5" />
             <span className="font-medium">{t("Actively Hiring")}</span>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+          <h1 className="mb-2 break-words text-2xl font-bold text-gray-900 sm:text-3xl">
             {jobdata.title}
           </h1>
           <p className="text-lg text-gray-600 mb-4">{jobdata.company}</p>
@@ -213,7 +213,7 @@ const index = () => {
           </div>
         </div>
         {/* Company Section */}
-        <div className="p-6 border-b">
+        <div className="border-b p-4 sm:p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
             {t("About")} {jobdata.company}
           </h2>
@@ -229,7 +229,7 @@ const index = () => {
           <p className="text-gray-600">{jobdata.aboutCompany}</p>
         </div>
         {/* Internship Details Section */}
-        <div className="p-6 border-b">
+        <div className="border-b p-4 sm:p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
             {t("About the Internship")}
           </h2>
@@ -249,10 +249,10 @@ const index = () => {
           <p className="text-gray-600 mb-6">{jobdata.AdditionalInfo}</p>
         </div>
         {/* Apply Button */}
-        <div className="p-6 flex justify-center">
+        <div className="flex justify-center p-4 sm:p-6">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-150"
+            className="w-full rounded-lg bg-blue-600 px-6 py-3 text-white transition duration-150 hover:bg-blue-700 sm:w-auto sm:px-8"
           >
             {t("Apply Now")}
           </button>
@@ -261,11 +261,11 @@ const index = () => {
       {/* Apply Modal */}
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white">
+            <div className="border-b p-4 sm:p-6">
               <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                   {t("Apply")} {jobdata.company}
                 </h2>
                 <button
@@ -276,7 +276,7 @@ const index = () => {
                 </button>
               </div>
             </div>
-            <div className="p-6 space-y-6">
+            <div className="space-y-6 p-4 sm:p-6">
               {/* Resume Section */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
@@ -329,7 +329,7 @@ const index = () => {
               <div className="flex justify-end pt-4">
                 {user ? (
                   <button
-                    className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+                    className="w-full rounded-lg bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 sm:w-auto"
                     onClick={handlesubmitapplication}
                   >
                     {t("Submit Application")}
@@ -337,7 +337,7 @@ const index = () => {
                 ) : (
                   <Link
                     href={`/`}
-                    className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+                    className="w-full rounded-lg bg-blue-600 px-6 py-2 text-center text-white hover:bg-blue-700 sm:w-auto"
                   >
                     {t("Sign up to apply")}
                   </Link>
