@@ -17,13 +17,14 @@ Configure these backend environment variables in addition to `DATABASE_URL`:
   account JSON, `GOOGLE_APPLICATION_CREDENTIALS` with a service-account file
   path, or Application Default Credentials provided by the local environment
   or deployment platform.
-- For Render Free, use Resend's HTTPS API: set `RESEND_API_KEY` and `EMAIL_FROM`
-  to a sender address verified with Resend. The API uses HTTPS and avoids
-  Render Free's blocked outbound SMTP ports. `RESEND_API_KEY` takes precedence
-  over SMTP when configured.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM`:
-  credentials and sender address for an SMTP provider when `RESEND_API_KEY` is
-  not configured.
+- For OTP email delivery, set `BREVO_API_KEY` and `EMAIL_FROM` to a sender
+  address verified with Brevo. The backend sends email through Brevo's HTTPS
+  API; this works on hosts that block outbound SMTP. Brevo takes precedence
+  over the optional Resend and SMTP providers when configured.
+- Alternatively, set `RESEND_API_KEY` and `EMAIL_FROM` to a sender verified
+  with Resend, or configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+  `SMTP_PASSWORD`, and `EMAIL_FROM` for SMTP. Resend takes precedence over SMTP
+  when Brevo is not configured.
 - `SMTP_SECURE=true` when the SMTP provider requires implicit TLS (commonly
   port 465); otherwise use `false` (commonly port 587).
 - For Gmail, use `SMTP_HOST=smtp.gmail.com`, your full Gmail address as
@@ -40,7 +41,8 @@ Configure these backend environment variables in addition to `DATABASE_URL`:
 - `TRUST_PROXY=true` only when the backend is deployed behind a trusted
   reverse proxy, so audited client IPs use the forwarded address.
 
-Never commit service-account credentials, SMTP credentials, or `OTP_SECRET`.
+Never commit service-account credentials, email-provider credentials, or
+`OTP_SECRET`.
 If email delivery or Firebase Admin configuration is missing, the French
 language change fails explicitly and the current language remains unchanged.
 Preference history contains the chosen language, timestamp, IP address,
