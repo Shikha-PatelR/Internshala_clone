@@ -1,5 +1,7 @@
 const express = require("express");
 const Application = require("../Model/Application");
+const Resume = require("../Model/Resume");
+const { requireFirebaseUser } = require("../middleware/firebaseAuth");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
@@ -38,7 +40,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", requireFirebaseUser, async (req, res) => {
   if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
     return res.status(400).json({ error: "Request body must be a JSON object" });
   }
@@ -48,7 +50,18 @@ router.post("/", async (req, res) => {
   }
 
   try {
-    const application = await Application.create(req.body);
+    const defaultResume = await Resume.findOne({
+      firebaseUid: req.firebaseUser.uid,
+      isDefault: true,
+    }).select("_id");
+    const application = await Application.create({
+      ...req.body,
+      user: {
+        name: req.firebaseUser.name || req.body.user?.name || "",
+        email: req.firebaseUser.email || "",
+      },
+      resumeId: defaultResume?._id,
+    });
     return res.status(201).json(application);
   } catch (error) {
     console.error("Failed to create application:", error);

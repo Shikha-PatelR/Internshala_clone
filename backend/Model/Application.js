@@ -4,6 +4,10 @@ const Applicationipschema = new mongoose.Schema({
   category: String,
   coverLetter: String,
   user: Object,
+  resumeId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Resume",
+  },
   createdAt: {
     type: Date,
     default: Date.now,

@@ -13,6 +13,7 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { selectuser } from "@/Feature/Userslice";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { auth } from "@/firebase/firebase";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -181,6 +182,11 @@ const index = () => {
       return
     }
     try {
+      const firebaseUser = auth.currentUser;
+      if (!firebaseUser) {
+        alert(t("Please sign in before submitting an internship application."));
+        return;
+      }
       const applicationdata={
         category:internshipData.category,
         company:internshipData.company,
@@ -189,7 +195,9 @@ const index = () => {
         Application:id,
         availability
       }
-      await axios.post(`${API_BASE_URL}/application`,applicationdata)
+      await axios.post(`${API_BASE_URL}/application`, applicationdata, {
+        headers: { Authorization: `Bearer ${await firebaseUser.getIdToken()}` },
+      })
       alert(t("Application submitted successfully"))
       router.push('/internship')
     } catch (error) {
@@ -307,7 +315,7 @@ const index = () => {
                   {t("Your Resume")}
                 </h3>
                 <p className="text-gray-600">
-                  {t("Your current resume will be submitted with the application")}
+                  {t("Your default resume, if set in Resume Builder, will be attached automatically.")}
                 </p>
               </div>
               <div>

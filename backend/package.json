@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "nodemon index.js"
   },
   "overrides": {
@@ -28,6 +28,7 @@
     "mongodb": "^7.10.0",
     "mongoose": "^9.13.2",
     "nodemailer": "^10.6.6",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "pdfkit": "^0.21.0"
   }
 }

@@ -19,6 +19,7 @@ interface ApplicationDetails {
   createdAt?: string;
   createAt?: string;
   status?: string;
+  resumeId?: string;
 }
 
 const formatDate = (value: string | undefined, locale: string) => {
@@ -125,6 +126,12 @@ const DetailApplication = () => {
                 <dt className="text-sm text-gray-500">{t("Status")}</dt>
                 <dd className="font-medium capitalize text-gray-900">
                   {application.status || "pending"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-gray-500">{t("Resume")}</dt>
+                <dd className="font-medium text-gray-900">
+                  {application.resumeId ? t("Resume attached") : t("No resume attached")}
                 </dd>
               </div>
             </dl>

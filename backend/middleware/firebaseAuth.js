@@ -28,7 +28,7 @@ const requireFirebaseUser = async (req, res, next) => {
   const authorization = req.get("authorization") || "";
   const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match) {
-    return res.status(401).json({ error: "Sign in to update language preferences" });
+    return res.status(401).json({ error: "Sign in to access this resource" });
   }
 
   try {

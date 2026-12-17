@@ -49,3 +49,25 @@ Preference history contains the chosen language, timestamp, IP address,
 detected browser, and device category; it is available only to the
 authenticated account owner. User-authored listing and free-text content is
 kept as submitted and falls back unchanged when no UI translation exists.
+
+## Premium Resume Builder
+
+The Resume Builder routes use Firebase ID tokens and require the Firebase
+custom claim `premium: true`. Grant or revoke that claim only from a trusted
+membership-management process using the Firebase Admin SDK; do not accept
+Premium status from client request data. The account email must also be
+verified before a resume OTP can be sent.
+
+Configure these backend environment variables to enable resume checkout:
+- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` for Razorpay Orders and server-side
+  payment verification. Use test keys for development and keep the secret only
+  in the backend environment.
+- `OTP_SECRET` (at least 32 characters) and the email-delivery settings above.
+
+The student must verify the five-minute email OTP before the backend creates a
+₹50 Razorpay order. The backend verifies the Razorpay signature and confirms a
+captured INR 5000-paise payment before it generates and stores the PDF. Each
+successful generation is saved as a new version with its invoice and payment
+IDs; PDF downloads are free and recorded. A user's chosen default resume ID is
+attached to each new authenticated internship application. Resume PDFs and
+history are accessible only to their owning Firebase account.

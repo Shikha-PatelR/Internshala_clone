@@ -202,6 +202,9 @@ return (
         <Link className="text-gray-700 hover:text-blue-600" href={"/job"}>
           {t("Jobs")}
         </Link>
+        <Link className="text-gray-700 hover:text-blue-600" href={"/resumebuilder"}>
+          Resume Builder
+        </Link>
       </div>
       <div className="hidden items-center rounded-full bg-gray-100 px-4 py-2 xl:flex">
         <Search size={16} className="shrink-0 text-gray-900" />
@@ -293,6 +296,9 @@ return (
           </Link>
           <Link href="/job" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
             {t("Jobs")}
+          </Link>
+          <Link href="/resumebuilder" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md px-3 py-2 text-gray-700 hover:bg-gray-100">
+            Resume Builder
           </Link>
           <label className="flex items-center gap-2 rounded-md bg-gray-100 px-3 py-2">
             <Search size={16} className="shrink-0 text-gray-600" />
